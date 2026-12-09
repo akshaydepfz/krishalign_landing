@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "images:auth": "playwright codegen --save-storage=.cache/stitch-auth.json https://stitch.withgoogle.com",
+    "images:mirror": "node scripts/mirror-stitch-images.mjs"
   },
   "dependencies": {
     "next": "16.5.1",
@@ -21,6 +23,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
+    "playwright": "^1.52.0",
     "typescript": "^5"
   }
 }
