@@ -1,16 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { KrishAlignLogo } from "@/components/KrishAlignLogo";
 import { MaterialIcon } from "@/components/MaterialIcon";
-import { homeSections, routes } from "@/lib/routes";
+import { SiteMobileNav } from "@/components/SiteMobileNav";
+import { routes } from "@/lib/routes";
+import {
+  desktopPrimaryNav,
+  isDesktopPrimaryActive,
+} from "@/lib/siteNavigation";
 
 export type ExpandedActiveNav =
   | "agriculture"
   | "farmerSolutions"
   | "products"
   | "innovation"
+  | "digitalEcosystem"
+  | "foodNutrition"
   | "globalImpact";
 
 type SiteHeaderExpandedProps = {
@@ -24,23 +32,12 @@ function navLinkClass(active: boolean) {
     : "py-2 font-label text-label-md text-on-surface hover:text-primary transition-colors duration-state-change";
 }
 
-function mobileLinkClass(active: boolean) {
-  return `py-2 font-label text-label-lg border-b border-outline-variant ${active ? "text-primary" : "text-on-surface"}`;
-}
-
 export function SiteHeaderExpanded({
   activeNav = "globalImpact",
-  partnerHref = routes.founderConnect,
+  partnerHref = routes.enquiryForm,
 }: SiteHeaderExpandedProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const isFarmerSolutionsPage = activeNav === "farmerSolutions";
-  const isAgricultureDesktop =
-    activeNav === "agriculture" || isFarmerSolutionsPage;
-  const isAgricultureMobile = activeNav === "agriculture";
-  const isFarmerSolutionsMobile = isFarmerSolutionsPage;
-  const isProducts = activeNav === "products";
-  const isInnovation = activeNav === "innovation";
-  const isGlobalImpact = activeNav === "globalImpact";
+  const pathname = usePathname();
 
   return (
     <header className="sticky top-0 z-50 bg-surface-container-low border-b border-outline-variant">
@@ -64,46 +61,23 @@ export function SiteHeaderExpanded({
           aria-label="Primary Navigation"
           className="hidden xl:flex items-center gap-4"
         >
-          <Link href={routes.home} className={navLinkClass(false)}>
-            Home
-          </Link>
-          <Link href={routes.about} className={navLinkClass(false)}>
-            About Us
-          </Link>
-          <Link
-            href={routes.farmingEcosystem}
-            aria-current={isAgricultureDesktop ? "page" : undefined}
-            className={navLinkClass(isAgricultureDesktop)}
-          >
-            Agriculture
-          </Link>
-          <Link
-            href={routes.products}
-            aria-current={isProducts ? "page" : undefined}
-            className={navLinkClass(isProducts)}
-          >
-            Our Products
-          </Link>
-          <Link
-            href={routes.innovation}
-            aria-current={isInnovation ? "page" : undefined}
-            className={navLinkClass(isInnovation)}
-          >
-            Innovation
-          </Link>
-          <Link href={routes.digitalEcosystem} className={navLinkClass(false)}>
-            Digital Ecosystem
-          </Link>
-          <Link href={homeSections.foodNutrition} className={navLinkClass(false)}>
-            Food & Nutrition
-          </Link>
-          <Link
-            href={routes.globalVision}
-            aria-current={isGlobalImpact ? "page" : undefined}
-            className={navLinkClass(isGlobalImpact)}
-          >
-            Global Impact
-          </Link>
+          {desktopPrimaryNav.map((item) => {
+            const active = isDesktopPrimaryActive(
+              item.href,
+              activeNav,
+              pathname,
+            );
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={navLinkClass(active)}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
         </nav>
 
         <div className="flex items-center gap-2.5 shrink-0">
@@ -127,6 +101,7 @@ export function SiteHeaderExpanded({
           <button
             type="button"
             aria-label="Toggle mobile menu"
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((open) => !open)}
             className="xl:hidden inline-flex items-center justify-center w-9 h-9 rounded-sm border border-outline-variant text-on-surface"
           >
@@ -138,68 +113,11 @@ export function SiteHeaderExpanded({
         </div>
       </div>
 
-      <div
-        className={`${mobileOpen ? "block" : "hidden"} xl:hidden border-t border-outline-variant bg-surface-container-low px-page-margin-mobile py-6`}
-      >
-        <nav className="flex flex-col gap-3">
-          <Link
-            href={routes.home}
-            onClick={() => setMobileOpen(false)}
-            className={mobileLinkClass(false)}
-          >
-            Home
-          </Link>
-          <Link
-            href={routes.about}
-            onClick={() => setMobileOpen(false)}
-            className={mobileLinkClass(false)}
-          >
-            About Us
-          </Link>
-          <Link
-            href={routes.farmingEcosystem}
-            onClick={() => setMobileOpen(false)}
-            className={mobileLinkClass(isAgricultureMobile)}
-          >
-            Agriculture
-          </Link>
-          <Link
-            href={routes.farmerSolutions}
-            onClick={() => setMobileOpen(false)}
-            className={mobileLinkClass(isFarmerSolutionsMobile)}
-          >
-            Farmer Solutions
-          </Link>
-          <Link
-            href={routes.products}
-            onClick={() => setMobileOpen(false)}
-            className={mobileLinkClass(isProducts)}
-          >
-            Our Products
-          </Link>
-          <Link
-            href={routes.innovation}
-            onClick={() => setMobileOpen(false)}
-            className={mobileLinkClass(isInnovation)}
-          >
-            Innovation
-          </Link>
-          <Link
-            href={routes.digitalEcosystem}
-            onClick={() => setMobileOpen(false)}
-            className={mobileLinkClass(false)}
-          >
-            Digital Ecosystem
-          </Link>
-          <Link
-            href={routes.globalVision}
-            onClick={() => setMobileOpen(false)}
-            className={mobileLinkClass(isGlobalImpact)}
-          >
-            Global Impact
-          </Link>
-        </nav>
-      </div>
+      <SiteMobileNav
+        open={mobileOpen}
+        partnerHref={partnerHref}
+        onNavigate={() => setMobileOpen(false)}
+      />
     </header>
   );
 }

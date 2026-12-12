@@ -1,14 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { KrishAlignLogo } from "@/components/KrishAlignLogo";
 import { MaterialIcon } from "@/components/MaterialIcon";
+import { SiteMobileNav } from "@/components/SiteMobileNav";
 import {
   type ActiveNavPage,
-  homeSections,
   routes,
 } from "@/lib/routes";
+import {
+  desktopPrimaryNav,
+  isNavLinkActive,
+} from "@/lib/siteNavigation";
 
 type SiteHeaderProps = {
   activePage?: ActiveNavPage;
@@ -22,12 +27,15 @@ function dropdownLinkClass(active: boolean) {
     : "px-3 py-2 rounded-sm hover:bg-surface text-body-sm text-on-surface";
 }
 
-function mobileLinkClass(active: boolean) {
-  return `py-2 font-label text-label-lg border-b border-outline-variant ${active ? "text-primary" : "text-on-surface"}`;
+function navLinkClass(active: boolean) {
+  return active
+    ? "py-2 font-label text-label-lg text-primary border-b-2 border-primary"
+    : "py-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change";
 }
 
 export function SiteHeader({ activePage }: SiteHeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
   const isCorporateNav =
     activePage !== undefined && corporateNavPages.includes(activePage);
 
@@ -36,7 +44,7 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
     : "inline-flex items-center gap-1 py-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change";
 
   const partnerHref =
-    activePage === "founder" ? routes.founderConnect : homeSections.partnerships;
+    activePage === "founder" ? routes.founderConnect : routes.enquiryForm;
 
   return (
     <header className="sticky top-0 z-50 bg-surface-container-low border-b border-outline-variant">
@@ -58,8 +66,14 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden xl:flex items-center gap-5"
+          className="hidden xl:flex items-center gap-4"
         >
+          <Link
+            href={routes.home}
+            className={navLinkClass(isNavLinkActive(routes.home, pathname))}
+          >
+            Home
+          </Link>
           <div className="relative group">
             <Link
               href={routes.about}
@@ -92,40 +106,18 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
               </div>
             </div>
           </div>
-          <Link
-            href={homeSections.businessEcosystem}
-            className="py-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change"
-          >
-            Agriculture
-          </Link>
-          <Link
-            href={homeSections.scientificInnovation}
-            className="py-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change"
-          >
-            Scientific Innovation
-          </Link>
-          <Link
-            href={homeSections.digitalEcosystem}
-            className="py-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change"
-          >
-            Digital Ecosystem
-          </Link>
-          <Link
-            href={homeSections.foodNutrition}
-            className="py-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change"
-          >
-            Food & Nutrition
-          </Link>
-          <Link
-            href={routes.globalVision}
-            className={
-              activePage === "globalVision"
-                ? "py-2 font-label text-label-lg text-primary border-b-2 border-primary"
-                : "py-2 font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change"
-            }
-          >
-            Global Impact
-          </Link>
+          {desktopPrimaryNav.slice(2).map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              aria-current={
+                isNavLinkActive(item.href, pathname) ? "page" : undefined
+              }
+              className={navLinkClass(isNavLinkActive(item.href, pathname))}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center gap-3 shrink-0">
@@ -149,104 +141,23 @@ export function SiteHeader({ activePage }: SiteHeaderProps) {
           <button
             type="button"
             aria-label="Toggle mobile menu"
+            aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((open) => !open)}
             className="xl:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-outline-variant text-on-surface hover:border-primary"
           >
-            <MaterialIcon name={mobileOpen ? "close" : "menu"} className="text-title-lg" />
+            <MaterialIcon
+              name={mobileOpen ? "close" : "menu"}
+              className="text-title-lg"
+            />
           </button>
         </div>
       </div>
 
-      <div
-        className={`${mobileOpen ? "block" : "hidden"} xl:hidden border-t border-outline-variant bg-surface-container-low px-page-margin-mobile py-6`}
-      >
-        <nav className="flex flex-col gap-3">
-          {isCorporateNav ? (
-            <>
-              <Link
-                href={routes.home}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass(false)}
-              >
-                Home
-              </Link>
-              <Link
-                href={routes.about}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass(activePage === "about")}
-              >
-                About Us
-              </Link>
-              <Link
-                href={routes.founder}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass(activePage === "founder")}
-              >
-                Founder & CEO
-              </Link>
-              <Link
-                href={routes.journey}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass(activePage === "journey")}
-              >
-                Our Journey
-              </Link>
-              <Link
-                href={routes.globalVision}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass(false)}
-              >
-                Global Impact
-              </Link>
-            </>
-          ) : (
-            <>
-              <Link
-                href={routes.about}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass(false)}
-              >
-                About Us
-              </Link>
-              <Link
-                href={routes.founder}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass(false)}
-              >
-                Founder & CEO
-              </Link>
-              <Link
-                href={routes.journey}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass(false)}
-              >
-                Our Journey & Awards
-              </Link>
-              <Link
-                href={homeSections.businessEcosystem}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass(false)}
-              >
-                Agriculture & Innovation
-              </Link>
-              <Link
-                href={routes.globalVision}
-                onClick={() => setMobileOpen(false)}
-                className={mobileLinkClass(false)}
-              >
-                Global Impact
-              </Link>
-              <Link
-                href={homeSections.partnerships}
-                onClick={() => setMobileOpen(false)}
-                className="mt-2 inline-flex items-center justify-center px-5 py-3 rounded-sm bg-primary text-on-primary font-label text-label-lg"
-              >
-                Partner With Us
-              </Link>
-            </>
-          )}
-        </nav>
-      </div>
+      <SiteMobileNav
+        open={mobileOpen}
+        partnerHref={partnerHref}
+        onNavigate={() => setMobileOpen(false)}
+      />
     </header>
   );
 }
