@@ -54,8 +54,8 @@ export function GlobalFoodSecuritySection() {
           </div>
           <div className="lg:col-span-6 relative h-[420px]">
             <RemoteImage
-              src={images.digitalAg}
-              alt="Sustainable global agriculture landscape"
+              src={images.globalFoodSecurityHero}
+              alt="Sustainable global agriculture landscape nourishing communities worldwide"
               fill
               className="object-cover rounded-md border border-outline-variant"
             />

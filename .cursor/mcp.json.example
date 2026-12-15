@@ -5,6 +5,14 @@
       "headers": {
         "X-Goog-Api-Key": "${env:STITCH_API_KEY}"
       }
+    },
+    "krishalign-openai-images": {
+      "command": "npx",
+      "args": ["tsx", "mcp/image-server.ts"],
+      "env": {
+        "OPENAI_API_KEY": "${env:OPENAI_API_KEY}",
+        "OPENAI_IMAGE_MODEL": "${env:OPENAI_IMAGE_MODEL}"
+      }
     }
   }
 }

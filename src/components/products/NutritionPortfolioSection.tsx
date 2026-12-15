@@ -38,7 +38,7 @@ export function NutritionPortfolioSection() {
         </div>
         <div className="lg:col-span-7">
           <RemoteImage
-            src={images.scientificCropNutrition}
+            src={images.productsNutritionPortfolio}
             alt="KrishAlign fertilizer bags and water-soluble nutrient pouches"
             width={800}
             height={320}

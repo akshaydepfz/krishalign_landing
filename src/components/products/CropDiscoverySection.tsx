@@ -16,7 +16,7 @@ export function CropDiscoverySection() {
       <div className="max-w-[1440px] mx-auto px-page-margin-mobile lg:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-6">
           <RemoteImage
-            src={images.cropDiscovery}
+            src={images.productsCropDiscovery}
             alt="Tomato, Chilli, Pomegranate, Mango, Maize, and Rice crops"
             width={720}
             height={320}

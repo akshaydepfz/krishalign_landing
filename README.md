@@ -1,38 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KrishAlign landing
 
-## Getting Started
+Next.js 16 marketing site for KrishAlign (agriculture, nutrition, and wellness). Uses React 19 and Tailwind CSS 4.
 
-First, run the development server:
+## Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## OpenAI image generation MCP (project-local)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This repo includes a **stdio MCP server** under `mcp/` so Cursor can generate images with the OpenAI Images API and save them to `public/assets/` for use in the site (e.g. `/assets/hero-pharmacy.webp`).
 
-## Learn More
+### Setup
 
-To learn more about Next.js, take a look at the following resources:
+1. Copy environment template and add your key (server-side only — do **not** use `NEXT_PUBLIC_*`):
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   ```bash
+   cp .env.example .env.local
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   Set `OPENAI_API_KEY` in `.env.local`. Optionally set `OPENAI_IMAGE_MODEL` (default: `gpt-image-2`).
 
-## Deploy on Vercel
+2. Configure Cursor MCP — copy the example if you do not already have a local config:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   cp .cursor/mcp.json.example .cursor/mcp.json
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# krishalign_landing
-# krishalign_landing
+   The `krishalign-openai-images` entry runs `npx tsx mcp/image-server.ts` and passes `${env:OPENAI_API_KEY}` from your environment. Ensure Cursor can read that variable (shell profile, Cursor env, or the same `.env.local` via your tooling).
+
+3. Reload MCP in Cursor (restart the server or Cursor) after changing keys or config.
+
+### MCP tools
+
+| Tool | Purpose |
+|------|---------|
+| `generate_website_image` | General site image from a prompt |
+| `generate_hero_banner` | Wide hero with text-friendly negative space |
+| `generate_product_image` | Product / commercial photography style |
+| `generate_illustration` | Flat / vector-style brand illustration |
+| `generate_image_variations` | Variation of an existing `public/assets` file |
+| `list_project_assets` | List saved images in `public/assets` |
+
+Generated files are written only under `public/assets/`. Existing files are **not** overwritten unless `overwrite: true` is passed. Filenames are validated to prevent path traversal.
+
+Supported output formats: **png**, **jpeg**, **webp** (per OpenAI GPT image models).
+
+### Example prompt in Cursor
+
+> Generate a premium healthcare hero banner for this pharmacy website.
+
+Use `generate_hero_banner` (or ask the agent to). The tool returns `publicPath` (e.g. `/assets/hero-...png`). Wire it into a component with Next.js `<Image src="/assets/..." ... />` when you want the page updated.
+
+### Scripts
+
+```bash
+npm run mcp:build   # compile TypeScript to mcp/dist/
+npm run mcp:dev     # run the server on stdio (for debugging)
+npm run mcp:test    # build + path/filename safety checks (no API call)
+```
+
+Production-style run (after build):
+
+```bash
+node mcp/dist/image-server.js
+```
+
+The server uses `process.cwd()` as the project root. Cursor should start MCP with the workspace folder as the working directory.
+
+### Project layout
+
+```
+mcp/
+  image-server.ts    # MCP entry + tool registration
+  image-generator.ts # OpenAI client
+  image-storage.ts   # public/assets I/O and validation
+public/assets/       # generated images (served at /assets/...)
+```
+
+## Stitch images (optional)
+
+Existing Stitch MCP and mirror scripts remain available:
+
+```bash
+npm run images:auth
+npm run images:mirror
+```
+
+## Deploy
+
+Standard [Next.js deployment](https://nextjs.org/docs/app/building-your-application/deploying) (e.g. Vercel). Commit assets under `public/assets/` that you want in production; the MCP server is for local/Cursor workflows only.

@@ -51,8 +51,8 @@ export function FoodNutritionSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           <div className="lg:col-span-5 relative min-h-[340px]">
             <RemoteImage
-              src={images.foodNutrition}
-              alt="KrishAlign Wellness and natural fruit-based sweetener packaging concept"
+              src={images.premiumFoodNutritionHero}
+              alt="KrishAlign premium fresh produce, wellness foods, and natural nutrition products"
               fill
               className="object-cover rounded-md border border-outline-variant"
             />

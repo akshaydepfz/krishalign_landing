@@ -1,4 +1,23 @@
 export const images = {
+  corporateIntroSoilLab: "/assets/corporate-intro-soil-lab.webp",
+  corporateIntroHarvest: "/assets/corporate-intro-harvest.webp",
+  businessEcosystemSustainableAg: "/assets/business-ecosystem-sustainable-ag.webp",
+  businessEcosystemCropNutrition: "/assets/business-ecosystem-crop-nutrition.webp",
+  businessEcosystemNanoKrishiLab: "/assets/business-ecosystem-nano-krishi-lab.webp",
+  businessEcosystemAiDrones: "/assets/business-ecosystem-ai-drones.webp",
+  businessEcosystemDigitalAg: "/assets/business-ecosystem-digital-ag.webp",
+  businessEcosystemFoodNutrition: "/assets/business-ecosystem-food-nutrition.webp",
+  globalFoodSecurityHero: "/assets/global-food-security-hero.webp",
+  premiumFoodNutritionHero: "/assets/premium-food-nutrition-hero.webp",
+  ourImpactFarmers: "/assets/our-impact-farmers.webp",
+  ourImpactConsumers: "/assets/our-impact-consumers.webp",
+  ourImpactPlanet: "/assets/our-impact-planet.webp",
+  productsHero: "/assets/products-hero.webp",
+  productsDivisionCropNutrition: "/assets/products-division-crop-nutrition.webp",
+  productsDivisionAgroChem: "/assets/products-division-agro-chem.webp",
+  productsDivisionBiological: "/assets/products-division-biological.webp",
+  productsNutritionPortfolio: "/assets/products-nutrition-portfolio.webp",
+  productsCropDiscovery: "/assets/products-crop-discovery.webp",
   heroFarmland:
     "https://lh3.googleusercontent.com/aida/ALJJyrAL4-IEtEFj5_UsH2gxwv1BY9Ha9oo1k8NwV0QXffT6gkD-HkUa67n3nf4xuQjnosvZJ6DjsbK0nrS9gpK4_KnF11Vilf0t1dESL8q_2eKihUHDr_TJ8rXMBdAYrJPjz5xn2QUUYZtLG5H5FScjJQn3ffu6vxnw2YnaVjol8nqaXq0d1aitt8EdI0hrrPcuPW3mvBeDiOIcSL5dyi_Rw87GBphL2KY2xoupB2sQjhZmeoCmI9Ob8EfDniHx8ERu5BiwOA",
   soilLab:

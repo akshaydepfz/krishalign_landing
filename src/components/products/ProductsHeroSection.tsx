@@ -6,7 +6,7 @@ export function ProductsHeroSection() {
   return (
     <section className="relative bg-surface-dark text-on-primary overflow-hidden">
       <RemoteImage
-        src={images.reliableInputs}
+        src={images.productsHero}
         alt="KrishAlign branded agricultural product bottles, pouches, and fertilizer bags"
         fill
         priority

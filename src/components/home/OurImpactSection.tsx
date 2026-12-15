@@ -3,7 +3,7 @@ import { images } from "@/lib/images";
 
 const panels = [
   {
-    image: images.impactFarmers,
+    image: images.ourImpactFarmers,
     alt: "Farmers in sunlit green agricultural field",
     label: "01 — Livelihoods",
     title: "For Farmers",
@@ -11,7 +11,7 @@ const panels = [
       "Sustainable productivity and stronger livelihoods through scientific advisory and direct market linkages.",
   },
   {
-    image: images.impactConsumers,
+    image: images.ourImpactConsumers,
     alt: "Family enjoying nutritious plant-forward food",
     label: "02 — Wellbeing",
     title: "For Consumers",
@@ -19,7 +19,7 @@ const panels = [
       "Quality food, complete origin transparency, and better everyday nutrition for families worldwide.",
   },
   {
-    image: images.cropNutrition,
+    image: images.ourImpactPlanet,
     alt: "Regenerative agroforestry farmland from above",
     label: "03 — Stewardship",
     title: "For Our Planet",

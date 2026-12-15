@@ -41,7 +41,7 @@ export function CorporateIntroSection() {
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-12 gap-6 items-stretch">
             <div className="sm:col-span-7 relative h-80 lg:h-96">
               <RemoteImage
-                src={images.soilLab}
+                src={images.corporateIntroSoilLab}
                 alt="KrishAlign soil and plant diagnostic research laboratory"
                 fill
                 className="object-cover rounded-md border border-outline-variant"
@@ -50,7 +50,7 @@ export function CorporateIntroSection() {
             <div className="sm:col-span-5 flex flex-col gap-6">
               <div className="relative h-44 w-full">
                 <RemoteImage
-                  src={images.harvest}
+                  src={images.corporateIntroHarvest}
                   alt="Fresh nutrient-dense agricultural harvest"
                   fill
                   className="object-cover rounded-md border border-outline-variant"

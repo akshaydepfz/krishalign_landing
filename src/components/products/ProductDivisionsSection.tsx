@@ -4,7 +4,7 @@ import { images } from "@/lib/images";
 const divisions = [
   {
     variant: "light" as const,
-    image: images.scientificCropNutrition,
+    image: images.productsDivisionCropNutrition,
     alt: "KrishAlign Crop Nutrition",
     label: "KRISHALIGN CROP NUTRITION",
     labelClass: "font-label text-label-md uppercase tracking-widest text-warning",
@@ -13,7 +13,7 @@ const divisions = [
   },
   {
     variant: "primary" as const,
-    image: images.cropProtection,
+    image: images.productsDivisionAgroChem,
     alt: "KrishAlign Agro Chem",
     label: "KRISHALIGN AGRO CHEM",
     labelClass: "font-label text-label-md uppercase tracking-widest text-accent",
@@ -22,7 +22,7 @@ const divisions = [
   },
   {
     variant: "light" as const,
-    image: images.soilDegradation,
+    image: images.productsDivisionBiological,
     alt: "KrishAlign Biological Solutions",
     label: "KRISHALIGN BIOLOGICAL SOLUTIONS",
     labelClass: "font-label text-label-md uppercase tracking-widest text-warning",

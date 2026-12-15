@@ -3,7 +3,7 @@ import { images } from "@/lib/images";
 
 const divisions = [
   {
-    image: images.heroFarmland,
+    image: images.businessEcosystemSustainableAg,
     alt: "Sustainable Agriculture and Farmer Solutions",
     label: "Division 01",
     title: "Sustainable Agriculture & Farmer Solutions",
@@ -11,7 +11,7 @@ const divisions = [
       "Field advisory, regenerative agronomy, and resilient farming practices strengthening rural livelihoods.",
   },
   {
-    image: images.cropNutrition,
+    image: images.businessEcosystemCropNutrition,
     alt: "Scientific Crop Nutrition and Biological Innovation",
     label: "Division 02",
     title: "Scientific Crop Nutrition & Biological Innovation",
@@ -19,7 +19,7 @@ const divisions = [
       "Balanced biological and mineral crop nutrition engineered to restore soil health and plant resilience.",
   },
   {
-    image: images.soilLab,
+    image: images.businessEcosystemNanoKrishiLab,
     alt: "Nano Krishi Laboratories",
     label: "Division 03",
     title: "Nano Krishi Laboratories",
@@ -27,7 +27,7 @@ const divisions = [
       "Dedicated soil microbiology, water, and plant tissue diagnostic laboratories guiding precision decisions.",
   },
   {
-    image: images.drones,
+    image: images.businessEcosystemAiDrones,
     alt: "AI Drones and Precision Agriculture",
     label: "Division 04",
     title: "AI Drones & Precision Agriculture",
@@ -35,7 +35,7 @@ const divisions = [
       "Multispectral aerial intelligence and autonomous field systems optimizing input efficiency.",
   },
   {
-    image: images.digitalAg,
+    image: images.businessEcosystemDigitalAg,
     alt: "Digital Agriculture Ecosystem",
     label: "Division 05",
     title: "Digital Agriculture Ecosystem",
@@ -43,7 +43,7 @@ const divisions = [
       "Connected farm management, advisory, and traceability platforms uniting growers and buyers.",
   },
   {
-    image: images.foodNutrition,
+    image: images.businessEcosystemFoodNutrition,
     alt: "Food Technology and Human Nutrition",
     label: "Division 06",
     title: "Food Technology & Human Nutrition",
