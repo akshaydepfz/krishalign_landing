@@ -38,13 +38,9 @@ export function FounderHeroSection() {
           <div className="w-full max-w-md">
             <RemoteImage
               src={images.founder}
-              alt="Kundarapu Kartheek executive portrait placeholder"
+              alt="Kundarapu Kartheek, Founder and CEO of KrishAlign Private Limited"
               className="w-full h-[500px] object-cover rounded-md border border-outline-variant"
             />
-            <p className="mt-3 font-label text-label-sm text-on-surface-variant text-center">
-              Executive Portrait Placeholder — Replace with official photograph
-              of Kundarapu Kartheek
-            </p>
           </div>
         </div>
       </div>

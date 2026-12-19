@@ -19,12 +19,6 @@ export function FounderSection() {
                   className="object-cover rounded-md border border-outline-variant"
                 />
               </div>
-              <div className="mt-3 flex items-center justify-between text-label-sm text-on-surface-variant font-label">
-                <span>
-                  Portrait Placeholder — Replace with official executive
-                  photograph
-                </span>
-              </div>
             </div>
           </div>
           <div className="lg:col-span-7 flex flex-col gap-6">
